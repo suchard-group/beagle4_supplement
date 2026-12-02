@@ -1,4 +1,4 @@
-# BEAGLE 4.1: A high-performance library for evaluating gradients on phylogenetic trees across heterogeneous computing architectures
+# BEAGLE 4: A high-performance library for evaluating gradients on phylogenetic trees across heterogeneous computing architectures
 
 Please see instructions to compile BEAGLE and install BEAST for reproducing the benchmarks.
 
@@ -43,6 +43,15 @@ in the following files,
 Log files, BEAST XML files, and associated scripts to reproduce the results and figures have been deposited on [Zenodo](https://doi.org/10.5281/zenodo.20403169).
 
 ```
+├── pll_benchmark
+│   ├── Dockerfile
+│   ├── Makefile
+│   ├── README.md
+│   ├── gy94_model.h
+│   ├── jc69_model.h
+│   ├── likelihood_benchmark.cpp
+│   ├── results
+│   └── run_sweep.sh
 ├── results
 │   ├── gpu_comparison_benchmarks
 │   ├── gpu_multiple_instances_benchmark
@@ -87,6 +96,7 @@ jointGradient.branchRates.ratesnull           3.535e+03
 
 Scripts to parse the total beagle timing from the log files to reproduce figures are in `./scripts/`
 
+The `pll_benchmark` folder contains a standalone benchmark (`likelihood_benchmark.cpp`) that compares full post-order traversals in BEAGLE against [libpll-2](https://github.com/xflouris/libpll-2). `Dockerfile` installs both libraries; see `pll_benchmark/README.md` for instructions.
 
 ## Running benchmarks
 
